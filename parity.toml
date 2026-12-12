@@ -12,8 +12,8 @@ url = "https://github.com/wimverstuyf/php-coda-parser"
 [fixtures]
 # The fixtures come from their owner, another port of the same package. `scripts/kit parity sync`
 # copies them into `path` and copies the owner's count here; the owner's ability ids are shared.
-count = 26
-source = "github.com/bowerbird-si/laravel-rust-coda@cf5c10e0c2e64839c5dbc1d7766d8a7b1852a1d8:conformance/fixtures"
+count = 30
+source = "github.com/bowerbird-si/laravel-rust-coda@1f6d556ac3ec15de73828e55c1b279c82f4c2e2e:conformance/fixtures"
 path = "testdata/conformance"
 
 [parity]
@@ -274,6 +274,8 @@ upstream = "Structured communication extraction (types 101, 102, 105, and unknow
 status = "covered"
 core = true
 tests = [
+    "testdata/conformance/qa_edge_cases.json#edge-type-105-in-21",
+    "conformance_test.go::TestQAFixtures/edge-type-105-in-21",
     "parser_test.go::TestStructuredCommunicationByRecord",
     "testdata/conformance/statements.json#structured-messages-and-sepa",
     "conformance_test.go::TestStatementFixtures/structured-messages-and-sepa",
@@ -285,6 +287,8 @@ upstream = "SEPA Direct Debit metadata (structured type 127 with transaction fam
 status = "covered"
 core = false
 tests = [
+    "testdata/conformance/qa_edge_cases.json#raw-info-31-sepa-family",
+    "conformance_test.go::TestQAFixtures/raw-info-31-sepa-family",
     "parser_test.go::TestStructuredCommunicationByRecord",
     "testdata/conformance/statements.json#structured-messages-and-sepa",
     "conformance_test.go::TestStatementFixtures/structured-messages-and-sepa",
@@ -296,6 +300,8 @@ upstream = "Free-text space normalization, 2.1-2.3 concatenation, and 2.2 client
 status = "covered"
 core = true
 tests = [
+    "testdata/conformance/qa_edge_cases.json#edge-non-binary-comm-indicator",
+    "conformance_test.go::TestQAFixtures/edge-non-binary-comm-indicator",
     "testdata/conformance/statements.json#basic-single-statement",
     "conformance_test.go::TestStatementFixtures/basic-single-statement",
     "testdata/conformance/statements.json#info-fallback-and-messages",
@@ -308,6 +314,8 @@ upstream = "Transaction grouping by sequence/detail number and globalized/collec
 status = "covered"
 core = true
 tests = [
+    "testdata/conformance/qa_edge_cases.json#edge-detail-change-grouping",
+    "conformance_test.go::TestQAFixtures/edge-detail-change-grouping",
     "parser_test.go::TestIncomingCodeSplitsAgainstOpeningDetail",
     "testdata/conformance/statements.json#globalization-and-collective",
     "conformance_test.go::TestStatementFixtures/globalization-and-collective",

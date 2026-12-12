@@ -40,6 +40,8 @@ func TestStatementFixtures(t *testing.T) { checkFixtures(t, "statements") }
 func TestRecordFixtures(t *testing.T)    { checkFixtures(t, "raw_lines") }
 func TestErrorFixtures(t *testing.T)     { checkFixtures(t, "errors") }
 
+func TestQAFixtures(t *testing.T) { checkFixtures(t, "qa_edge_cases") }
+
 func checkFixtures(t *testing.T, group string) {
 	t.Helper()
 	path := group + ".json"
@@ -158,19 +160,22 @@ func fixtureError(id string) (string, error) {
 	}
 }
 
+func sepaFields(d *coda.DirectDebit) fields {
+	if d == nil {
+		return nil
+	}
+	return fields{
+		"settlement_date": d.SettlementDate.String(), "type": d.DirectDebitType, "scheme": d.Scheme,
+		"paid_reason": d.PaidReason, "creditor_identification_code": d.CreditorIdentificationCode,
+		"mandate_reference": d.MandateReference,
+	}
+}
+
 func statementFields(s coda.Statement) fields {
 	a := s.Account
 	transactions := make([]fields, len(s.Transactions))
 	for index, t := range s.Transactions {
 		code, account := t.TransactionCode, t.Account
-		var debit fields
-		if d := t.SEPADirectDebit; d != nil {
-			debit = fields{
-				"settlement_date": d.SettlementDate.String(), "type": d.DirectDebitType, "scheme": d.Scheme,
-				"paid_reason": d.PaidReason, "creditor_identification_code": d.CreditorIdentificationCode,
-				"mandate_reference": d.MandateReference,
-			}
-		}
 		transactions[index] = fields{
 			"account":            fields{"name": account.Name, "bic": account.BIC, "number": account.Number, "currency_code": account.CurrencyCode},
 			"statement_sequence": t.StatementSequence, "transaction_sequence": t.TransactionSequence,
@@ -178,7 +183,7 @@ func statementFields(s coda.Statement) fields {
 			"valuta_date": t.ValutaDate.String(), "amount": t.Amount.Units(), "message": t.Message,
 			"structured_message": t.StructuredMessage, "client_reference": t.ClientReference,
 			"transaction_code":  fields{"type": code.Type, "family": code.Family, "operation": code.Operation, "category": code.Category},
-			"sepa_direct_debit": debit,
+			"sepa_direct_debit": sepaFields(t.SEPADirectDebit),
 		}
 	}
 	return fields{
@@ -230,6 +235,9 @@ func recordFields(t *testing.T, record coda.Record) fields {
 	case coda.Information:
 		result := fields{"type": 31, "seq": r.Sequence.Number, "detail": r.Sequence.Detail, "bank_reference": r.BankReference}
 		addCommunication(result, r.Communication)
+		if structured := r.Communication.Structured; structured != nil && structured.SEPADirectDebit != nil {
+			result["sepa_direct_debit"] = sepaFields(structured.SEPADirectDebit)
+		}
 		return result
 	case coda.InformationContinuation:
 		return fields{"type": 32, "seq": r.Sequence.Number, "detail": r.Sequence.Detail, "message": r.Text}
