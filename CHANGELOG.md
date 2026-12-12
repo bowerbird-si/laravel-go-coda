@@ -14,6 +14,10 @@ versioning rules: while the version is `0.x`, a minor release may break, a patch
 - Adopt package kit v0.3.21.
 - Replay four shared PHP fixtures covering communication indicators, detail grouping, record 3.1 SEPA family, and short type 105 payloads.
 
+### Deprecated
+
+- Use the module tag to identify the installed version. The legacy `coda.Version` constant retains its original value.
+
 ## [0.1.0] - 2026-12-12
 
 ### Added
