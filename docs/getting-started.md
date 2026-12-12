@@ -60,6 +60,10 @@ to obtain a physical line number and, when available, the schema field name.
 - `ErrField` indicates a malformed numeric field. `ErrDate` indicates an impossible date.
 - `ErrIO` omits the underlying I/O message and file path.
 
-Parser errors and the models' `fmt` representations omit statement contents.
+Parser errors omit statement contents. A model passed directly to `fmt` with
+`%v`, `%+v` or `%#v` produces a redacted summary. Pass that summary as a string
+when attaching a model to a log event. Formatting a containing struct can
+bypass the model's formatter, and structured encoders can inspect its fields.
+
 Pass a framework-owned upload or statement bytes when the filename comes from
 a request.

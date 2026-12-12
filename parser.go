@@ -3,7 +3,6 @@ package coda
 import (
 	"bufio"
 	"bytes"
-	"errors"
 	"io"
 	"os"
 	"strings"
@@ -260,7 +259,7 @@ func (i *input) reader(input io.Reader) error {
 	var length int
 	for {
 		b, err := reader.ReadByte()
-		if errors.Is(err, io.EOF) {
+		if err == io.EOF {
 			return i.latin1(data[:length])
 		}
 		if err != nil {

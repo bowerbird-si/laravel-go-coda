@@ -239,8 +239,8 @@ func (FreeCommunication) codaRecord()       {}
 func (ClosingBalance) codaRecord()          {}
 func (Trailer) codaRecord()                 {}
 
-// Deliberate formatting suppresses sensitive data in fmt and slog's text output.
-// Callers use the model fields explicitly to display statement values.
+// Format methods redact model values passed directly to fmt with ordinary
+// value verbs. Reflection-based inspection can still read the model fields.
 
 // Format writes a redacted Amount for fmt logging.
 func (Amount) Format(s fmt.State, _ rune) {

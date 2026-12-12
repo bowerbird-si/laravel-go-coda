@@ -119,8 +119,8 @@ func TestEncodingAndPrivateErrors(t *testing.T) {
 		t.Fatalf("UTF-8 movement: %v", err)
 	}
 	for _, format := range []string{"%v", "%#v", "%+v"} {
-		if strings.Contains(fmt.Sprintf(format, statements), "CAFÉ") {
-			t.Fatal("model format exposed movement text")
+		if strings.Contains(fmt.Sprintf(format, statements[0]), "CAFÉ") {
+			t.Fatal("direct model formatting exposed movement text")
 		}
 	}
 	_, err = p.ParseReader(errorReader{})
@@ -186,3 +186,23 @@ type oneByteReader struct{ io.Reader }
 func (r *oneByteReader) Read(p []byte) (int, error) {
 	return r.Reader.Read(p[:min(1, len(p))])
 }
+
+func TestReaderDiscardsOutputsAfterReadFailure(t *testing.T) {
+	var parser coda.Parser
+	terminal := errors.Join(io.EOF, errors.New("PRIVATE"))
+	failed := func() io.Reader {
+		return io.MultiReader(strings.NewReader(trailer()+"\n"), terminalReader{terminal})
+	}
+	statements, err := parser.ParseReader(failed())
+	if !errors.Is(err, coda.ErrIO) || statements != nil {
+		t.Fatalf("failed stream returned statements: %v, %v", statements, err)
+	}
+	records, err := parser.ParseRawReader(failed())
+	if !errors.Is(err, coda.ErrIO) || records != nil {
+		t.Fatalf("failed stream returned records: %v, %v", records, err)
+	}
+}
+
+type terminalReader struct{ err error }
+
+func (r terminalReader) Read([]byte) (int, error) { return 0, r.err }
