@@ -3,7 +3,7 @@
 Install the Go module to parse a CODA file or import an uploaded statement.
 
 ```sh
-go get github.com/bowerbird-si/laravel-go-coda@main
+go get github.com/bowerbird-si/laravel-go-coda
 ```
 
 The [quick start](https://github.com/bowerbird-si/laravel-go-coda#quick-start)

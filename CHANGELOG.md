@@ -6,6 +6,16 @@ versioning rules: while the version is `0.x`, a minor release may break, a patch
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-12
+
 ### Added
 
-- The package scaffold.
+- Parse Belgian CODA statements and all 11 raw record types in a framework-free Go package.
+- Keep transaction amounts and balances in exact thousandths and assemble structured and free communications.
+- Register a configured importer for Laravel for Go v0.3.0 multipart uploads.
+
+### Security
+
+- Bound encoded input bytes, non-empty records, and physical line items.
+- Reject impossible calendar dates with a typed error.
+- Omit statement contents from parser errors and direct diagnostic formatting.
