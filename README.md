@@ -1,7 +1,7 @@
 # laravel-go-coda
 
 <!-- kit:badges -->
-[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/laravel-go-coda/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/laravel-go-coda/actions/workflows/ci.yml) [![status: pre-release](https://img.shields.io/badge/status-pre--release-orange?style=flat)](#status-and-licence) [![docs](https://img.shields.io/badge/docs-guide-blue?style=flat&logo=readthedocs)](https://github.com/bowerbird-si/laravel-go-coda/blob/main/docs/index.md) [![PHP parity: partial](https://img.shields.io/badge/parity-partial%20%C2%B7%2026%20fixtures-yellow?style=flat&logo=php)](#php-parity) [![Go 1.27](https://img.shields.io/badge/Go-1.27-blue?style=flat&logo=go)](#compatibility) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue?style=flat)](LICENSE)
+[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/laravel-go-coda/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/laravel-go-coda/actions/workflows/ci.yml) [![status: pre-release](https://img.shields.io/badge/status-pre--release-orange?style=flat)](#status-and-licence) [![docs](https://img.shields.io/badge/docs-guide-blue?style=flat&logo=readthedocs)](https://github.com/bowerbird-si/laravel-go-coda/blob/main/docs/index.md) [![PHP parity: full](https://img.shields.io/badge/parity-full%20%C2%B7%2026%20fixtures-brightgreen?style=flat&logo=php)](#php-parity) [![Go 1.27](https://img.shields.io/badge/Go-1.27-blue?style=flat&logo=go)](#compatibility) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue?style=flat)](LICENSE)
 <!-- /kit:badges -->
 
 Go port of [`codelicious/php-coda-parser`](https://github.com/wimverstuyf/php-coda-parser): parse Belgian CODA bank statement files.
@@ -26,14 +26,22 @@ import (
 	"github.com/bowerbird-si/laravel-go-coda"
 )
 
-// The quick start: the README shows this example, and CI runs it.
-func Example() {
-	fmt.Println(coda.Version != "")
-	// Output: true
+func ExampleParser_ParseRawString() {
+	// A synthetic record 9 with a credit total of 500 thousandths.
+	line := fmt.Sprintf("9%21s%015d%015d%76s", "", 0, 500, "")
+	var parser coda.Parser
+	records, err := parser.ParseRawString(line)
+	if err != nil {
+		fmt.Println(err)
+		return
+	}
+	totals := records[0].(coda.Trailer)
+	fmt.Println(totals.Credit.Milliunits())
+	// Output: 500
 }
 ```
 
-The same code is in [`example_test.go`](example_test.go); CI compiles it, and runs it when it has an `// Output:` line.
+CI runs the checked example in [example_test.go](example_test.go).
 
 ## PHP parity
 
@@ -42,14 +50,15 @@ Follows [codelicious/php-coda-parser](https://github.com/wimverstuyf/php-coda-pa
 
 | Parity level | Abilities | Covered | Diverged | Planned | PHP fixtures | Last verified |
 | --- | --- | --- | --- | --- | --- | --- |
-| partial | 25 | 0 | 0 | 25 | 26 | 2026-12-12 |
+| full | 25 | 24 | 1 | 0 | 26 | 2026-12-12 |
 
 Every ability is listed in [`parity.toml`](https://github.com/bowerbird-si/laravel-go-coda/blob/main/parity.toml), with the tests that cover it or the reason it differs.
 <!-- /kit:parity -->
 
 ## Differences from PHP
 
-None yet. Every deliberate difference is listed here, with its reason.
+- **Strict calendar dates (`value.date`).** Impossible dates such as 31 February return
+  `coda.ErrDate`. PHP's `DateTime` can roll them over to another calendar date.
 
 ## Provenance
 
@@ -67,14 +76,17 @@ See the [guide](https://github.com/bowerbird-si/laravel-go-coda/blob/main/docs/i
 <!-- kit:compatibility -->
 | Module | Framework | Lowest supported | Latest tested | Go |
 | --- | --- | --- | --- | --- |
-| `github.com/bowerbird-si/laravel-go-coda` | none | — | — | 1.27 |
+| `github.com/bowerbird-si/laravel-go-coda` | `go.laravel.com` v0.3.0 | v0.3.0 | v0.3.0 | 1.27 |
 <!-- /kit:compatibility -->
 
 <!-- kit:counts -->
-2 tests · 26 PHP fixtures (counted by `kit readme`)
+11 tests · 26 PHP fixtures · 2 fuzz targets (counted by `kit readme`)
 <!-- /kit:counts -->
 
 <!-- kit:related -->
+## Related packages
+
+- [`laravel-rust-coda`](https://github.com/bowerbird-si/laravel-rust-coda): the Rust version of this package.
 <!-- /kit:related -->
 
 ## Contributing

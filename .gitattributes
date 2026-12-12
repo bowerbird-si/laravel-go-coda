@@ -1,0 +1,2 @@
+# Synthetic records preserve encoded bytes, padding and terminators.
+testdata/cases/coda/** -text whitespace=-trailing-space
