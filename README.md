@@ -4,7 +4,7 @@
 [![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/laravel-go-coda/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/laravel-go-coda/actions/workflows/ci.yml) [![status: alpha](https://img.shields.io/badge/status-alpha-orange?style=flat)](#status-and-licence) [![Go reference](https://img.shields.io/badge/pkg.go.dev-reference-blue?style=flat&logo=go)](https://pkg.go.dev/github.com/bowerbird-si/laravel-go-coda) [![docs](https://img.shields.io/badge/docs-guide-blue?style=flat&logo=readthedocs)](https://oss.bowerbird.si/go-coda/) [![PHP parity: full](https://img.shields.io/badge/parity-full%20%C2%B7%2026%20fixtures-brightgreen?style=flat&logo=php)](#php-parity) [![Go 1.27](https://img.shields.io/badge/Go-1.27-blue?style=flat&logo=go)](#compatibility) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue?style=flat)](LICENSE)
 <!-- /kit:badges -->
 
-Go port of [`codelicious/php-coda-parser`](https://github.com/wimverstuyf/php-coda-parser): parse Belgian CODA bank statement files.
+Independent Go implementation of the behaviour of [`codelicious/php-coda-parser`](https://github.com/wimverstuyf/php-coda-parser) for parsing Belgian CODA bank statement files.
 
 It aims to produce the same output as the PHP package on Laravel for Go, and is tested against fixtures
 that PHP itself generates.
