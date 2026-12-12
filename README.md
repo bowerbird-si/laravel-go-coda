@@ -59,6 +59,7 @@ Every ability is listed in [`parity.toml`](https://github.com/bowerbird-si/larav
 
 - **Strict calendar dates (`value.date`).** Impossible dates such as 31 February return
   `coda.ErrDate`. PHP's `DateTime` can roll them over to another calendar date.
+  The strict rule also rejects the Febelfin `000000` unknown value-date marker.
 
 ## Provenance
 
@@ -80,7 +81,7 @@ See the [guide](https://github.com/bowerbird-si/laravel-go-coda/blob/main/docs/i
 <!-- /kit:compatibility -->
 
 <!-- kit:counts -->
-12 tests · 26 PHP fixtures · 2 fuzz targets (counted by `kit readme`)
+14 tests · 26 PHP fixtures · 2 fuzz targets (counted by `kit readme`)
 <!-- /kit:counts -->
 
 <!-- kit:related -->

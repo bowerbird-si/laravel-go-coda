@@ -7,7 +7,7 @@
 Assets to protect:
 - **Process availability** — No panics, out-of-bounds slices, integer overflows, or unbounded memory growth on malformed or oversized inputs.
 - **Financial data integrity** — No silent truncation, mis-signed amounts, impossible calendar dates, or mis-attributed transactions when records are malformed.
-- **Privacy of financial data** — Parser errors and the package's direct model formatters omit raw lines and financial values. In Go, direct `fmt` formatting with `%v`, `%+v`, or `%#v` uses that formatter. Callers must avoid logging whole containers or structured encodings of model values, which can inspect fields directly.
+- **Privacy of financial data** — Parser errors and the package's direct model formatters omit raw lines and financial values. In Go, direct `fmt` formatting with `%v`, `%+v`, or `%#v` uses that formatter. Financial models also encode as a redacted string through `encoding/json`, including slices and JSON slog entries. Callers must avoid diagnostic encoders that inspect the model fields directly.
 
 ## 2. Testable input contract and limits
 

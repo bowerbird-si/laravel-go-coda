@@ -18,7 +18,9 @@
 
 Impossible calendar dates return `ErrDate`. PHP's `DateTime` can normalize
 the same input to a different date. Missing headers or closing balances use
-`0001-01-01` for the corresponding date.
+`0001-01-01` for the corresponding date. A movement with the unknown value-date
+marker `000000` also returns `ErrDate`, following the shared strict-date
+contract. The Febelfin format allows this marker in record 2.1.
 
 The [input limits and typed errors](getting-started.md#handle-failures) apply
 to the raw and statement views.

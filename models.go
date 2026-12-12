@@ -346,3 +346,70 @@ func (ClosingBalance) Format(s fmt.State, _ rune) {
 func (Trailer) Format(s fmt.State, _ rune) {
 	_, _ = s.Write([]byte("coda.Trailer{…}"))
 }
+
+// redactedJSON is also used by slog's JSON handler when it encodes models or
+// slices of models. Explicit exports should select the fields they need.
+func redactedJSON() ([]byte, error) { return []byte(`"[CODA data redacted]"`), nil }
+
+// MarshalJSON encodes a redacted Amount.
+func (Amount) MarshalJSON() ([]byte, error) { return redactedJSON() }
+
+// MarshalJSON encodes a redacted Statement.
+func (Statement) MarshalJSON() ([]byte, error) { return redactedJSON() }
+
+// MarshalJSON encodes a redacted Account.
+func (Account) MarshalJSON() ([]byte, error) { return redactedJSON() }
+
+// MarshalJSON encodes a redacted Transaction.
+func (Transaction) MarshalJSON() ([]byte, error) { return redactedJSON() }
+
+// MarshalJSON encodes a redacted Counterparty.
+func (Counterparty) MarshalJSON() ([]byte, error) { return redactedJSON() }
+
+// MarshalJSON encodes a redacted DirectDebit.
+func (DirectDebit) MarshalJSON() ([]byte, error) { return redactedJSON() }
+
+// MarshalJSON encodes a redacted TransactionCode.
+func (TransactionCode) MarshalJSON() ([]byte, error) { return redactedJSON() }
+
+// MarshalJSON encodes a redacted Sequence.
+func (Sequence) MarshalJSON() ([]byte, error) { return redactedJSON() }
+
+// MarshalJSON encodes a redacted Communication.
+func (Communication) MarshalJSON() ([]byte, error) { return redactedJSON() }
+
+// MarshalJSON encodes a redacted Structured.
+func (Structured) MarshalJSON() ([]byte, error) { return redactedJSON() }
+
+// MarshalJSON encodes a redacted Header.
+func (Header) MarshalJSON() ([]byte, error) { return redactedJSON() }
+
+// MarshalJSON encodes a redacted OpeningBalance.
+func (OpeningBalance) MarshalJSON() ([]byte, error) { return redactedJSON() }
+
+// MarshalJSON encodes a redacted Movement.
+func (Movement) MarshalJSON() ([]byte, error) { return redactedJSON() }
+
+// MarshalJSON encodes a redacted MovementContinuation.
+func (MovementContinuation) MarshalJSON() ([]byte, error) { return redactedJSON() }
+
+// MarshalJSON encodes a redacted MovementCounterparty.
+func (MovementCounterparty) MarshalJSON() ([]byte, error) { return redactedJSON() }
+
+// MarshalJSON encodes a redacted Information.
+func (Information) MarshalJSON() ([]byte, error) { return redactedJSON() }
+
+// MarshalJSON encodes a redacted InformationContinuation.
+func (InformationContinuation) MarshalJSON() ([]byte, error) { return redactedJSON() }
+
+// MarshalJSON encodes a redacted InformationEnd.
+func (InformationEnd) MarshalJSON() ([]byte, error) { return redactedJSON() }
+
+// MarshalJSON encodes a redacted FreeCommunication.
+func (FreeCommunication) MarshalJSON() ([]byte, error) { return redactedJSON() }
+
+// MarshalJSON encodes a redacted ClosingBalance.
+func (ClosingBalance) MarshalJSON() ([]byte, error) { return redactedJSON() }
+
+// MarshalJSON encodes a redacted Trailer.
+func (Trailer) MarshalJSON() ([]byte, error) { return redactedJSON() }

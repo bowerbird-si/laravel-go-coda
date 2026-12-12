@@ -61,9 +61,10 @@ to obtain a physical line number and, when available, the schema field name.
 - `ErrIO` omits the underlying I/O message and file path.
 
 Parser errors omit statement contents. A model passed directly to `fmt` with
-`%v`, `%+v` or `%#v` produces a redacted summary. Pass that summary as a string
-when attaching a model to a log event. Formatting a containing struct can
-bypass the model's formatter, and structured encoders can inspect its fields.
+`%v`, `%+v` or `%#v` produces a redacted summary. The financial models also
+encode as a redacted string in `encoding/json` and JSON `slog` output. When
+exporting data intentionally, select the fields you need explicitly. Pass the
+formatted summary as a string to text loggers that inspect containing structs.
 
 Pass a framework-owned upload or statement bytes when the filename comes from
 a request.

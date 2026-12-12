@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"log/slog"
 	"os"
 	"reflect"
 	"strings"
@@ -206,3 +207,35 @@ func TestReaderDiscardsOutputsAfterReadFailure(t *testing.T) {
 type terminalReader struct{ err error }
 
 func (r terminalReader) Read([]byte) (int, error) { return 0, r.err }
+
+func TestFinancialModelsRedactJSONLogs(t *testing.T) {
+	var parser coda.Parser
+	line := movement("0000", "00101000", "0PRIVATE-MESSAGE")
+	statements, err := parser.ParseString(line)
+	if err != nil {
+		t.Fatal(err)
+	}
+	records, err := parser.ParseRawString(line)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var output bytes.Buffer
+	slog.New(slog.NewJSONHandler(&output, nil)).Info("decoded",
+		"statement", statements[0], "record", records[0], "statements", statements, "records", records)
+	log := output.String()
+	if strings.Contains(log, "PRIVATE-MESSAGE") || strings.Contains(log, "BANKREF") ||
+		strings.Count(log, "[CODA data redacted]") != 4 {
+		t.Fatal("JSON logging must redact statement data, including result slices")
+	}
+}
+
+func TestUnknownValueDateUsesStrictDatePolicy(t *testing.T) {
+	var parser coda.Parser
+	line := movement("0000", "00101000", "0")
+	line = line[:47] + "000000" + line[53:]
+	_, err := parser.ParseRawString(line)
+	var detail *coda.ParseError
+	if !errors.Is(err, coda.ErrDate) || !errors.As(err, &detail) || detail.Field() != "value date" {
+		t.Fatalf("the strict policy rejects the unknown value-date marker: %v", err)
+	}
+}
